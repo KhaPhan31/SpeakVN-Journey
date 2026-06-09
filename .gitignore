@@ -1,0 +1,48 @@
+# ============================================================
+# Workspace root — secrets & local-only files (all subprojects)
+# ============================================================
+
+# Environment files (keep .env.example tracked)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Firebase / GCP credentials
+**/firebase-service-account.json
+**/google-services.json
+**/GoogleService-Info.plist
+**/*service-account*.json
+
+# API keys & certs
+*.pem
+*.key
+*.p12
+*.p8
+*.jks
+*.mobileprovision
+
+# Local IDE / AI tool settings
+**/.claude/settings.local.json
+**/.vscode/settings.local.json
+**/.idea/
+
+# Dev notes with credentials
+**/account.md
+
+# Ad-hoc test scripts with hardcoded passwords
+**/test_post.js
+**/test_get.js
+**/puppeteer_test.js
+**/screenshot_hover.js
+
+# DB diagnostic scripts with connection strings
+**/query_accounts.py
+**/query_attempts.py
+**/check_mismatch.py
+**/liquibase.properties
+
+# OS / logs
+.DS_Store
+Thumbs.db
+*.log

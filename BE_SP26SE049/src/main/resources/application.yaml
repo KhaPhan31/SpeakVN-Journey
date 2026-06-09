@@ -1,0 +1,146 @@
+
+
+spring:
+  application:
+    name: com.company.FSA_Captone_2026
+
+  # JPA/Database Configuration
+  jpa:
+    hibernate:
+      ddl-auto: validate  # Ensuring schema matches Entities
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        use_sql_comments: true
+        jdbc:
+          time_zone: UTC  # ISO 8601 compliance
+
+  datasource:
+    url: jdbc:postgresql://${PGHOST:YOUR_DB_HOST_HERE}:${PGPORT:5432}/${PGDATABASE:postgres}
+    username: ${PGUSER:postgres}
+    password: ${PGPASSWORD:YOUR_DB_PASSWORD_HERE}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 300000
+      max-lifetime: 1200000
+      connection-timeout: 20000
+      leak-detection-threshold: 60000  # 60s — avoids false-positive from slow scheduled tasks
+
+
+  # Liquibase Configuration
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.xml
+
+  # Jackson Configuration (JavaTimeModule & disable timestamps via JacksonConfig.java)
+  jackson:
+    default-property-inclusion: non_null
+
+  # Servlet Configuration
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 25MB
+
+  # Mail Configuration (Gmail SMTP)
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME:YOUR_GMAIL_ADDRESS_HERE}
+    password: ${MAIL_PASSWORD:YOUR_GMAIL_PASSWORD_HERE}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+          connectiontimeout: 10000
+          timeout: 10000
+          writetimeout: 10000
+    test-connection: false  # Don't test SMTP on startup (avoid blocking)
+
+# Mail App Configuration
+mail:
+  from: ${MAIL_FROM:YOUR_GMAIL_ADDRESS_HERE}
+  base-url: ${MAIL_BASE_URL:https://speakvn-frontend-379382117476.asia-southeast1.run.app}
+
+server:
+  port: 8082
+  shutdown: GRACEFUL
+
+# JWT Configuration
+jwt:
+  secret: ${JWT_SECRET:}
+  access-token-expiration: 3600000      # 1 hour in milliseconds
+  refresh-token-expiration: 2592000000  # 30 days in milliseconds
+
+# CORS Configuration
+cors:
+  allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173,http://localhost:5174,http://localhost:8081,http://127.0.0.1:5173,http://127.0.0.1:8081,http://localhost:4200,https://localhost:5173,https://speakvn-frontend-379382117476.asia-southeast1.run.app}
+  allowed-methods: GET,POST,PUT,DELETE,OPTIONS,PATCH
+  allowed-headers: "*"
+  max-age: 3600
+  allow-credentials: true
+
+# Application API Configuration
+app:
+  api:
+    title: FSA Capstone 2026 API
+    description: API for FSA Capstone Project 2026
+    version: 1.0.0
+  contact:
+    name: FSA Team
+    email: contact@fsa.com
+
+# Springdoc OpenAPI Configuration
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    operations-sorter: method
+    tags-sorter: alpha
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    org.springframework: INFO
+    org.springframework.security: DEBUG
+    org.fsa_2026: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# Social Login Configuration
+social:
+  google:
+    client-id: ${GOOGLE_CLIENT_ID:YOUR_GOOGLE_CLIENT_ID_HERE}
+  facebook:
+    app-id: ${FACEBOOK_APP_ID:YOUR_FACEBOOK_APP_ID_HERE}
+    app-secret: ${FACEBOOK_APP_SECRET:}
+
+fpt:
+  api-key: ${FPT_API_KEY:}
+
+groq:
+  api-key: ${GROQ_API_KEY:}
+  model: "llama-3.3-70b-versatile"
+  fallback-models: "llama-3.3-70b-versatile,llama-3.1-70b-versatile,llama-3.1-8b-instant"
+  endpoint: https://api.groq.com/openai/v1/chat/completions
+
+asr:
+  local:
+    endpoint: ${ASR_URL:https://nguyenductuan-speak-journey-vn.hf.space/api/v1/transcribe}
+    model: ${ASR_MODEL:NguyenDucTuan/Speak_Journey_VN}
+    language: "vi"
+    sampling-rate: 16000
+
+firebase:
+  service-account-path: ${FIREBASE_CONFIG_PATH:classpath:firebase-service-account.json}
+  bucket-name: ${FIREBASE_BUCKET:speak-journey-vn-2026.firebasestorage.app}
