@@ -2,7 +2,7 @@
 
 > **An AI-powered EdTech platform for standard Vietnamese pronunciation correction**  
 > Capstone Project · FPT Software Academy (SP26SE049)  
-> **Author:** Phan Hoàng Duy Kha · Senior IT Business Analyst Student · FPT University Ho Chi Minh City
+> **Author:** Phan Hoàng Duy Kha ·  IT Business Analyst Student · FPT University Ho Chi Minh City
 
 [![Spring Boot](https://img.shields.io/badge/Backend-Spring%20Boot%203-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
 [![React](https://img.shields.io/badge/Web-React%20%2B%20Vite-61DAFB?logo=react&logoColor=black)](https://react.dev/)
